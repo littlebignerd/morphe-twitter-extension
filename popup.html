@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Bookmarks Exporter</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #16181c;
+      --border: #2f3336;
+      --text: #e7e9ea;
+      --muted: #71767b;
+      --accent: #1d9bf0;
+      --accent-hover: #1a8cd8;
+      --success: #00ba7c;
+      --danger: #f4212e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .status-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-ok {
+      background: rgba(0, 186, 124, 0.15);
+      color: var(--success);
+    }
+
+    .badge-warn {
+      background: rgba(244, 33, 46, 0.15);
+      color: var(--danger);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #1e2227;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--success);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>X Bookmarks → KI</h1>
+  <p class="subtitle">Lesezeichen sammeln & direkt für ChatGPT/Claude/Gemini kopieren</p>
+
+  <div class="status-box">
+    <div class="status-row">
+      <span>Seite:</span>
+      <span id="pageStatus" class="badge badge-warn">Prüfe...</span>
+    </div>
+    <div class="status-row">
+      <span>Gesammelte Tweets:</span>
+      <strong id="tweetCount">0</strong>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button id="scrollBtn" class="btn-primary">Auto-Scroll & Sammeln</button>
+    <button id="visibleBtn" class="btn-secondary">Nur sichtbare sammeln</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="btn-group">
+    <button id="copyAiBtn" class="btn-primary" disabled>Für KI kopieren (Prompt + Markdown)</button>
+    <button id="downloadMdBtn" class="btn-secondary" disabled>Als Markdown (.md) speichern</button>
+    <button id="downloadJsonBtn" class="btn-secondary" disabled>Als JSON (.json) speichern</button>
+    <button id="clearBtn" class="btn-secondary" disabled>Liste leeren</button>
+  </div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
